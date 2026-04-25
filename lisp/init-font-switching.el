@@ -17,9 +17,10 @@
           ))
        ((string-equal system-type "gnu/linux")
         '(
-          "Ubuntu Mono"
+          "Noto Sans"
+          "Adwaita Sans"
 	  "Source Code Pro Medium"
-	  "DejaVu Sans Mono"
+	  "Adwaita Mono"
           "Garuda"
           ))
        ((string-equal system-type "darwin") ; Mac

@@ -55,11 +55,13 @@
 ;; load up all the init file code
 (require 'init-common)
 (require 'init-beancount)
+(require 'init-dockerfile)
 (require 'init-elfeed)
 (require 'init-fish)
 (require 'init-fontaine)
 (require 'init-font-switching)
 (require 'init-js)
+(require 'init-kdl)
 (require 'init-magit)
 (require 'init-markdown)
 (require 'init-mastodon)
@@ -70,7 +72,7 @@
 (require 'init-projectile)
 (require 'init-scad-mode)
 (require 'init-shx)
-(require 'init-slime)
+;(require 'init-slime)
 (require 'init-themes)
 (require 'init-ui-customizations)
 (require 'init-web-mode)
@@ -78,5 +80,6 @@
 (if ggreen-use-tree-sitter-modes
     (progn
      (require 'init-treesitter)
-     (require 'init-rust-ts-mode))
+     (require 'init-rust-ts-mode)
+     (require 'init-python-ts-mode))
   (require 'init-rust-mode))

@@ -35,28 +35,27 @@
   (global-company-mode)
   (setq company-tooltip-align-annotations t))
 
-;; (use-package dumb-jump
-;;   :bind (("M-g o" . dumb-jump-go-other-window)
-;;          ("M-g j" . dumb-jump-go)
-;;          ("M-g b" . dumb-jump-back)
-;;          ("M-g i" . dumb-jump-go-prompt)
-;;          ("M-g x" . dumb-jump-go-prefer-external)
-;;          ("M-g z" . dumb-jump-go-prefer-external-other-window))
-;;   :config
-;;   (setq dumb-jump-selector 'ivy)
-;;   (dumb-jump-mode))
-
-
 (defun truncate-compilation-mode-hook ()
   (setq truncate-lines nil)
   (set (make-local-variable 'truncate-partial-width-windows) nil))
 (add-hook 'compilation-mode-hook 'truncate-compilation-mode-hook)
 
 
-;; InteractivelyDoThings (replacement for iswitchb)
+;; ido-mode
+;; use flx-ido with ido
+(use-package flx-ido)
 (use-package ido
-  :init
-  (ido-mode t))
+  :requires flx-ido
+  :config
+  (ido-mode 1)
+  (ido-everywhere 1)
+  (flx-ido-mode 1)
+  ;; disable ido faces to see flx highlights.
+  (setq ido-enable-flex-matching t)
+  (setq ido-use-faces nil))
+;; (use-package icomplete
+;;   :init
+;;   (fido-mode t))
 
 ;; define the word at point without a browser
 (use-package define-word

@@ -3,7 +3,7 @@
 ;;; Commentary: my rust tree-sitter mode configuration
 ;;; This will be invoked if the environment var 'EMACS_USE_TREESITTER_MODES' is set
 
-(use-package rust-mode
+(use-package rust-ts-mode
   :config
   (column-number-mode)
   (display-line-numbers-mode)
