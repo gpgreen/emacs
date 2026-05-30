@@ -21,6 +21,9 @@
   :config
   ;; to change the keymap from C-c a
   ;; (keymap-set cargo-minor-mode-map (kbd ...) 'cargo-mode-command-map)
+  (define-key cargo-mode-command-map (kbd "<F1>") #'cargo-command-distrobox-build)
+  (define-key cargo-mode-command-map (kbd "<F2>") #'cargo-command-distrobox-run)
+  (define-key cargo-mode-command-map (kbd "<F3>") #'cargo-command-distrobox-test)
   (let ((dot-cargo-bin (ggreen-find-cargo-bin-dir)))
     (setq cargo-path-to-bin (concat dot-cargo-bin "cargo")
           compilation-scroll-output t
@@ -42,5 +45,25 @@
          (eglot-managed-mode . flymake-clippy-manually-activate-flymake))
   :config
   (add-to-list 'eglot-stay-out-of 'flymake))
+
+(defun cargo-command-distrobox (cmd)
+  "Call `cargo <cmd>` in a distrobox, using projectile"
+  (interactive "P")
+  (projectile-run-shell-command-in-root (format "distrobox-enter --name dev -- cargo %s" cmd)))
+
+(defun cargo-command-distrobox-build ()
+    "Call `cargo build` in a distrobox, using projectile"
+  (interactive)
+  (cargo-command-distrobox "build"))
+
+(defun cargo-command-distrobox-test ()
+    "Call `cargo test` in a distrobox, using projectile"
+  (interactive)
+  (cargo-command-distrobox "test"))
+
+(defun cargo-command-distrobox-run ()
+    "Call `cargo run` in a distrobox, using projectile"
+  (interactive)
+  (cargo-command-distrobox "run"))
 
 (provide 'init-rust-mode)
