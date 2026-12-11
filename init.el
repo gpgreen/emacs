@@ -76,7 +76,6 @@
 (require 'init-themes)
 (require 'init-ui-customizations)
 (require 'init-web-mode)
-(require 'init-yasnippet)
 (if ggreen-use-tree-sitter-modes
     (progn
      (require 'init-treesitter)

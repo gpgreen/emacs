@@ -2,37 +2,23 @@
 
 ;;; Commentary: my rust mode configuration
 
-(use-package rust-mode
+(use-package rustic
+  :hook (rustic-mode-hook . gg-rustic-mode-auto-save-hook)
   :config
-  (let ((dot-cargo-bin (ggreen-find-cargo-bin-dir)))
-    (setq rust-rustfmt-bin (concat dot-cargo-bin "rustfmt")
-          rust-cargo-bin (concat dot-cargo-bin "cargo")
-          rust-format-on-save t
-          fill-column 100
-          indent-tabs-mode nil))
-  (column-number-mode)
-  ; (hs-minor-mode))
-  (display-line-numbers-mode))
+  ;; compile always in "dev" distrobox
+  (setq rustic-compile-command "distrobox-enter dev -- cargo build")
+  ;; use eglot
+  (setq rustic-lsp-client 'eglot))
 
-;; cargo-mode has some good features
-;; use prefix C-u before command to add options
-(use-package cargo-mode
-  :hook (rust-mode . cargo-minor-mode)
-  :config
-  ;; to change the keymap from C-c a
-  ;; (keymap-set cargo-minor-mode-map (kbd ...) 'cargo-mode-command-map)
-  (define-key cargo-mode-command-map (kbd "<F1>") #'cargo-command-distrobox-build)
-  (define-key cargo-mode-command-map (kbd "<F2>") #'cargo-command-distrobox-run)
-  (define-key cargo-mode-command-map (kbd "<F3>") #'cargo-command-distrobox-test)
-  (let ((dot-cargo-bin (ggreen-find-cargo-bin-dir)))
-    (setq cargo-path-to-bin (concat dot-cargo-bin "cargo")
-          compilation-scroll-output t
-          cargo-mode-use-comint nil)))
+(defun gg-rustic-mode-auto-save-hook ()
+  "Enable auto-saving in rustic-mode buffers."
+  (when buffer-file-name
+    (setq-local compilation-ask-about-save nil)))
 
 (use-package flymake-clippy
-  :hook (rust-mode . flymake-clippy-setup-backend))
+  :hook (rustic-mode-hook . flymake-clippy-setup-backend))
 
-(defun flymake-clippy-manually-activate-flymake ()
+(defun gg-flymake-clippy-manually-activate-flymake ()
   "Shim for working around eglot's tendency to suppress flymake backends."
   (add-hook 'flymake-diagnostic-functions #'eglot-flymake-backend nil t)
   (flymake-mode 1))
@@ -41,8 +27,9 @@
 ;; <https://github.com/joaotavora/eglot/issues/268> This workaround will
 ;; add `flymake-clippy'
 (use-package eglot
-  :hook ((rust-mode . eglot-ensure)
-         (eglot-managed-mode . flymake-clippy-manually-activate-flymake))
+  :hook ((rustic-mode-hook . eglot-ensure)
+         (eglot--managed-mode-hook . (lambda () (flymake-mode -1)))
+         (eglot-managed-mode . gg-flymake-clippy-manually-activate-flymake))
   :config
   (add-to-list 'eglot-stay-out-of 'flymake))
 
