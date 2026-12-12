@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; package --- My emacs configuration
 
 ;;; Commentary: my rust tree-sitter mode configuration
@@ -8,14 +9,14 @@
   (column-number-mode)
   (display-line-numbers-mode)
   ;(hs-minor-mode))
-  (let ((dot-cargo-bin (ggreen-find-cargo-bin-dir)))
+  (let ((dot-cargo-bin (gg-find-cargo-bin-dir)))
     (setq rust-rustfmt-bin (concat dot-cargo-bin "rustfmt")
           rust-format-on-save t)))
 
 (use-package cargo-mode
   :hook (rust-ts-mode . cargo-minor-mode)
   :config
-  (let ((dot-cargo-bin (ggreen-find-cargo-bin-dir)))
+  (let ((dot-cargo-bin (gg-find-cargo-bin-dir)))
     (setq cargo-path-to-bin (concat dot-cargo-bin "cargo")
           compilation-scroll-output t
           cargo-mode-use-comint nil)))

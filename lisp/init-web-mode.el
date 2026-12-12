@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 (use-package web-mode
   :mode "\\.eex$"
   :config

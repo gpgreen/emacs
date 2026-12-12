@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; mastodon
 ;;;
 ;;; common lisp mode

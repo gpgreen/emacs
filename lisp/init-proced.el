@@ -1,3 +1,4 @@
+;;; Proced is the emacs process manager     -*- lexical-binding: nil; -*-
 (global-set-key (kbd "C-x p") #'proced)
 
 (defun proced-settings ()

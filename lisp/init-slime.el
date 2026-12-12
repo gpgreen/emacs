@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; slime
 ;;;
 ;;; common lisp mode

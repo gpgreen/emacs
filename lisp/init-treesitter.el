@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; init-treesitter.el --- Initialization file for tree sitter
 
 ;;; Commentary:

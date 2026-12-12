@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; package --- My emacs configuration
 
 ;;; Commentary: This is the customizations that are common to all modes
@@ -20,8 +21,8 @@
 (add-hook 'before-save-hook 'delete-trailing-whitespace)
 
 ;; Garbage autosave and backup files
-(setq backup-directory-alist '(("." . "~/.emacs.d/saves")))
-(setq auto-save-file-name-transforms '((".*" "~/.emacs.d/saves" t)))
+(setq backup-directory-alist '(("." . "~/.config/emacs/saves")))
+(setq auto-save-file-name-transforms '((".*" "~/.config/emacs/saves" t)))
 
 ;; emacs package linter
 (use-package package-lint)
@@ -106,7 +107,7 @@
 ;; find where the cargo directory is
 ;; if we are running as a flatpak, it is in the sdk
 ;; directory, otherwise in the usual place
-(defun ggreen-find-cargo-bin-dir()
+(defun gg-find-cargo-bin-dir()
   (if (equal (getenv "FLATPAK_ID") "org.gnu.emacs")
       "/usr/lib/sdk/rust-stable/bin/"
     (expand-file-name "~/.cargo/bin/")))

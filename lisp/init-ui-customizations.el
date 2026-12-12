@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;; interface customizations
 
 ;; (if (display-graphic-p)

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 (use-package fish-mode
   :straight
   (fish-mode

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; init-font-switching.el --- Switch fonts in a buffer
 
 ;; Copyright (C) 2018 Greg Green

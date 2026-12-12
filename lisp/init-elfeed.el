@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 (use-package elfeed
   :config
   (setq-default elfeed-search-filter "@7-days-ago +unread")

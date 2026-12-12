@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; We want to alias mail identities, use gmail when from gmail, bitbuilder otherwise
 ;;; this takes effect when the mail is being setup
 (use-package gnus-alias

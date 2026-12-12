@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 (use-package leuven-theme
   :config
   (global-set-key (kbd "C-c q 1") (lambda() (interactive) (load-theme 'leuven t)))

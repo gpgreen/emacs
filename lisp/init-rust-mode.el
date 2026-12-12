@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; package --- My emacs configuration
 
 ;;; Commentary: my rust mode configuration
@@ -6,8 +7,10 @@
   :hook (rustic-mode-hook . gg-rustic-mode-auto-save-hook)
   :config
   ;; use flycheck with clippy
-  (push 'rustic-clippy flycheck-checkers)
-  (remove-hook 'rustic-mode-hook 'flycheck-mode)
+  ;(push 'rustic-clippy flycheck-checkers)
+  ;(remove-hook 'rustic-mode-hook 'flycheck-mode)
+  ; format buffers on save
+  (setq rustic-format-on-save t)
   ;; compile always in "dev" distrobox
   (setq rustic-compile-command "distrobox-enter dev -- cargo build")
   ;; use eglot
@@ -28,6 +31,7 @@
   :config
   (add-to-list 'eglot-stay-out-of 'flymake))
 
+;; flymake-clippy
 (use-package flymake-clippy
   :hook (rustic-mode-hook . flymake-clippy-setup-backend))
 
@@ -36,6 +40,25 @@
   (add-hook 'flymake-diagnostic-functions #'eglot-flymake-backend nil t)
   (flymake-mode 1))
 
+;; Find a crate directory in the cargo directory, open it in a dired buffer
+(defun gg-find-crate-dir (crate_name)
+  (interactive "sCrate name:")
+  (let ((crates (gg-list-crate-dir crate_name)))
+    (if (cdr crates)
+        (let ((sel (read-string (format "select %s:" crates) nil t crates)))
+          (dired sel))
+      (if (car crates)
+          (dired (car crates))
+        (message (format "no crates named '%s' found." crate_name))))))
+
+(defun gg-list-crate-dir (name)
+  "List of crate <name> directories in the cargo special directory"
+  (let ((idx_files (directory-files "~/.cargo/registry/src" t "index.crates.io-[0-9a-f]+" nil nil))
+        (crate_dir))
+    (dolist (idx idx_files crate_dir)
+      (setq crate_dir (directory-files idx t (concat name "-[0-9.-]+"))))))
+
+;; cargo commands
 (defun cargo-command-distrobox (cmd)
   "Call `cargo <cmd>` in a distrobox, using projectile"
   (interactive "P")

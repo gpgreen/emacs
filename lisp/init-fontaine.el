@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; package --- My emacs configuration
 ;;; Summary: font switching using fontaine
 

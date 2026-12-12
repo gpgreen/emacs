@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 (use-package scad-mode
   :config
   (add-hook 'scad-mode-hook

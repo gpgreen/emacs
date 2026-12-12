@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: nil; -*-
 ;;; package --- My emacs configuration
 
 ;;; Commentary: my python tree-sitter mode configuration
