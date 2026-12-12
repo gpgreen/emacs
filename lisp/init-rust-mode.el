@@ -5,6 +5,9 @@
 (use-package rustic
   :hook (rustic-mode-hook . gg-rustic-mode-auto-save-hook)
   :config
+  ;; use flycheck with clippy
+  (push 'rustic-clippy flycheck-checkers)
+  (remove-hook 'rustic-mode-hook 'flycheck-mode)
   ;; compile always in "dev" distrobox
   (setq rustic-compile-command "distrobox-enter dev -- cargo build")
   ;; use eglot
@@ -15,14 +18,6 @@
   (when buffer-file-name
     (setq-local compilation-ask-about-save nil)))
 
-(use-package flymake-clippy
-  :hook (rustic-mode-hook . flymake-clippy-setup-backend))
-
-(defun gg-flymake-clippy-manually-activate-flymake ()
-  "Shim for working around eglot's tendency to suppress flymake backends."
-  (add-hook 'flymake-diagnostic-functions #'eglot-flymake-backend nil t)
-  (flymake-mode 1))
-
 ;; `eglot' by default will suppress all other flymake backends than its own
 ;; <https://github.com/joaotavora/eglot/issues/268> This workaround will
 ;; add `flymake-clippy'
@@ -32,6 +27,14 @@
          (eglot-managed-mode . gg-flymake-clippy-manually-activate-flymake))
   :config
   (add-to-list 'eglot-stay-out-of 'flymake))
+
+(use-package flymake-clippy
+  :hook (rustic-mode-hook . flymake-clippy-setup-backend))
+
+(defun gg-flymake-clippy-manually-activate-flymake ()
+  "Shim for working around eglot's tendency to suppress flymake backends."
+  (add-hook 'flymake-diagnostic-functions #'eglot-flymake-backend nil t)
+  (flymake-mode 1))
 
 (defun cargo-command-distrobox (cmd)
   "Call `cargo <cmd>` in a distrobox, using projectile"

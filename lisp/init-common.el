@@ -2,6 +2,12 @@
 
 ;;; Commentary: This is the customizations that are common to all modes
 
+;; Package to inherit environment variables per buffer
+(use-package inheritenv)
+;; Package for environment variables per buffer
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
+
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
 (put 'narrow-to-region 'disabled nil)
@@ -16,9 +22,6 @@
 ;; Garbage autosave and backup files
 (setq backup-directory-alist '(("." . "~/.emacs.d/saves")))
 (setq auto-save-file-name-transforms '((".*" "~/.emacs.d/saves" t)))
-
-;; start the emacsclient server
-(server-mode 1)
 
 ;; emacs package linter
 (use-package package-lint)
