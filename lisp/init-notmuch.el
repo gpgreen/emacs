@@ -55,9 +55,9 @@
   (setq user-full-name "Greg Green")
   (setq user-mail-address "ggreen@bit-builder.com")
   ;; messages with Fcc headers, save via my handler
-  (setq message-fcc-handler-function 'ggreen-message-fcc-handler)
-  (add-hook 'message-send-hook 'ggreen-notmuch-mua-empty-subject-check)
-  (add-hook 'message-send-hook 'local-gnus-compose-mode)
+  (setq message-fcc-handler-function 'gg-message-fcc-handler)
+  (add-hook 'message-send-hook 'gg-notmuch-mua-empty-subject-check)
+  (add-hook 'message-send-hook 'gg-local-gnus-compose-mode)
   :init
   (setq send-mail-function 'smtpmail-send-it)
   (setq smtpmail-smtp-server "mail.gandi.net")
@@ -67,26 +67,26 @@
   (setq smtpmail-stream-type 'starttls))
 
 ;; make sure the subject line is not empty when sending email
-(defun ggreen-notmuch-mua-empty-subject-check ()
+(defun gg-notmuch-mua-empty-subject-check ()
   "Request confirmation before sending a message with empty subject"
   (when (and (null (message-field-value "Subject"))
              (not (y-or-n-p "Subject is empty, send anyway? ")))
     (error "Sending message cancelled: empty subject.")))
 
 ;; Configure known SMTP servers. Emacs prompts for passwords and saves them in ~/.authinfo
-(setq ggreen-smtp-accounts          ;; Format: Sender Mail address - SMTP Server - Port - Username
+(setq gg-smtp-accounts          ;; Format: Sender Mail address - SMTP Server - Port - Username
       '(("gpgreen@gmail.com" "smtp.gmail.com" 465 "gpgreen@gmail.com")
         ("ggreen@bit-builder.com" "mail.gandi.net" 587 "ggreen@bit-builder.com")
         ))
 
 ;; Set the SMTP Server according to the mail address we use for sending
-(defun set-smtp-server-message-send-and-exit ()
+(defun gg-set-smtp-server-message-send-and-exit ()
   "Set SMTP server from list of multiple ones and send mail."
   (interactive)
   (message-remove-header "X-Message-SMTP-Method") ;; Remove. We always determine it by the From field
   (let ((sender
          (message-fetch-field "From")))
-    (loop for (addr server port usr) in ggreen-smtp-accounts
+    (loop for (addr server port usr) in gg-smtp-accounts
           when (string-match addr sender)
           do (message-add-header (format "X-Message-SMTP-Method: smtp %s %d %s" server port usr)))
     (let ((xmess
@@ -98,12 +98,12 @@
         (error "Could not find SMTP Server for this Sender address: %s. You might want to correct it or add it to the SMTP Server list 'smtp-accounts'" sender)))))
 
 ;; Send emails via multiple servers
-(defun local-gnus-compose-mode ()
+(defun gg-local-gnus-compose-mode ()
   "Keys."
-  (local-set-key (kbd "C-c C-c")  'set-smtp-server-message-send-and-exit))
+  (local-set-key (kbd "C-c C-c")  'gg-set-smtp-server-message-send-and-exit))
 
 ;;; Save the email after it has been sent using Maildir mailbox format
-(defun ggreen-message-fcc-handler (maildir)
+(defun gg-message-fcc-handler (maildir)
   "Store message in `MAILDIR' after
 successful sending. "
   (let ((sentdir "/home/ggreen/Mail/sent/cur"))
