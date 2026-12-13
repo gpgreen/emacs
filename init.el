@@ -54,6 +54,7 @@
 
 ;; load up all the init file code
 (require 'init-common)
+(require 'init-arduino)
 (require 'init-beancount)
 (require 'init-dockerfile)
 (require 'init-elfeed)
@@ -61,7 +62,7 @@
 (require 'init-fontaine)
 (require 'init-font-switching)
 (require 'init-js)
-(require 'init-kdl)
+;(require 'init-kdl)
 (require 'init-magit)
 (require 'init-markdown)
 (require 'init-mastodon)
