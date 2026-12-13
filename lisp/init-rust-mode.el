@@ -6,13 +6,11 @@
 (use-package rustic
   :hook (rustic-mode-hook . gg-rustic-mode-auto-save-hook)
   :config
-  ;; use flycheck with clippy
-  ;(push 'rustic-clippy flycheck-checkers)
-  ;(remove-hook 'rustic-mode-hook 'flycheck-mode)
   ; format buffers on save
   (setq rustic-format-on-save t)
-  ;; compile always in "dev" distrobox
-  (setq rustic-compile-command "distrobox-enter dev -- cargo build")
+  ;; compile always in "dev" distrobox, the script sources export-esp.sh, then calls cargo
+  ;; with all command arguments
+  (setq rustic-compile-command "distrobox-enter dev -- esp-cargo.sh build")
   ;; use eglot
   (setq rustic-lsp-client 'eglot))
 
