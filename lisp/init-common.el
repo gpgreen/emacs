@@ -73,8 +73,8 @@
 
 (use-package yaml-mode
   :hook
-  (yaml-mode-hook . (lambda ( )
-                      (define-key yaml-mode-map "\C-m" 'newline-and-indent))
+  (yaml-mode-hook . (lambda ()
+                      (define-key yaml-mode-map "\C-m" 'newline-and-indent)))
   :mode "\\.yml\\'")
 
 
