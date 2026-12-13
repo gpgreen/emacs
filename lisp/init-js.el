@@ -8,12 +8,13 @@
 (setq css-indent-offset 2)
 
 (use-package prettier-js
+  :hook
+  (js2-mode-hook prettier-js-mode)
+  (typescript-mode-hook prettier-js-mode)
+  (web-mode-hook . (lambda ()
+                   (enable-minor-mode
+                    '(("\\.jsx?\\'" "\\.ts\\'" "\\.tsx\\'") . prettier-js-mode))))
   :config
-  (setq prettier-js-args '("--arrow-parens" "avoid"))
-  (add-hook 'js2-mode-hook 'prettier-js-mode)
-  (add-hook 'web-mode-hook #'(lambda ()
-                               (enable-minor-mode
-                                '(("\\.jsx?\\'" "\\.ts\\'" "\\.tsx\\'") . prettier-js-mode))))
-  (add-hook 'typescript-mode-hook 'prettier-js-mode))
+  (setq prettier-js-args '("--arrow-parens" "avoid")))
 
 (provide 'init-js)

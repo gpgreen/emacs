@@ -72,11 +72,11 @@
 ;;   (exec-path-from-shell-initialize))
 
 (use-package yaml-mode
-  :mode "\\.yml\\'"
-  :config
-  (add-hook 'yaml-mode-hook
-            #'(lambda ()
-               (define-key yaml-mode-map "\C-m" 'newline-and-indent))))
+  :hook
+  (yaml-mode-hook . (lambda ( )
+                      (define-key yaml-mode-map "\C-m" 'newline-and-indent))
+  :mode "\\.yml\\'")
+
 
 ;; open files as other user
 (use-package sudo-edit)
@@ -89,17 +89,17 @@
 (use-package toml-mode)
 
 (use-package cc-mode
-  :config
-  (add-hook 'c-mode-common-hook
-            #'(lambda ()
+  :hook
+  (c-mode-common-hook .
+            (lambda ()
                (setq tab-width 4)))
-  (add-hook 'c-mode-hook
-            #'(lambda ()
+  (c-mode-hook .
+            (lambda ()
                (c-toggle-auto-hungry-state 1)
                (setq c-basic-offset 4)
                (c-set-style "stroustrup")))
-  (add-hook 'c++-mode-hook
-            #'(lambda ()
+  (c++-mode-hook .
+            (lambda ()
                (c-toggle-auto-hungry-state 1)
                (setq c-basic-offset 4)
                (c-set-style "stroustrup"))))

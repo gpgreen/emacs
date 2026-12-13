@@ -3,6 +3,9 @@
 ;;; Summary: font switching using fontaine
 
 (use-package fontaine
+  :hook
+  ;; The other side of `fontaine-restore-latest-preset'.
+  (kill-emacs-hook fontaine-store-latest-preset)
   :config
 
   (setq fontaine-latest-state-file
@@ -73,8 +76,6 @@
   ;; `fontaine-presets'.
   (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
 
-  ;; The other side of `fontaine-restore-latest-preset'.
-  (add-hook 'kill-emacs-hook #'fontaine-store-latest-preset)
 
   ;; fontaine does not define any key bindings.  This is just a sample that
   ;; respects the key binding conventions.  Evaluate:

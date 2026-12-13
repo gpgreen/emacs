@@ -2,6 +2,9 @@
 ;;; We want to alias mail identities, use gmail when from gmail, bitbuilder otherwise
 ;;; this takes effect when the mail is being setup
 (use-package gnus-alias
+  :hook
+  ;; Determine identity when message-mode loads
+  (message-setup-hook gnus-alias-determine-identity)
   :config
   ;; Define two identities, "bitbuilder" and "gmail"
   (setq gnus-alias-identity-alist
@@ -23,12 +26,13 @@
   (setq gnus-alias-default-identity "bitbuilder")
   ;; Define rules to match gmail identity
   (setq gnus-alias-identity-rules
-      '(("gmail" ("any" "gpgreen@\\(gmail\\.com\\|help\\.gmail.com\\)" both) "gmail")))
-  ;; Determine identity when message-mode loads
-  (add-hook 'message-setup-hook 'gnus-alias-determine-identity))
+      '(("gmail" ("any" "gpgreen@\\(gmail\\.com\\|help\\.gmail.com\\)" both) "gmail"))))
 
 ;;; Use notmuch email client
 (use-package notmuch
+  :hook
+  (message-send-hook gg-notmuch-mua-empty-subject-check)
+  (message-send-hook gg-local-gnus-compose-mode)
   :config
   ;; if in the flatpak, use home directory shell script helper
   (if (equal (getenv "FLATPAK_ID") "org.gnu.emacs")
@@ -56,8 +60,6 @@
   (setq user-mail-address "ggreen@bit-builder.com")
   ;; messages with Fcc headers, save via my handler
   (setq message-fcc-handler-function 'gg-message-fcc-handler)
-  (add-hook 'message-send-hook 'gg-notmuch-mua-empty-subject-check)
-  (add-hook 'message-send-hook 'gg-local-gnus-compose-mode)
   :init
   (setq send-mail-function 'smtpmail-send-it)
   (setq smtpmail-smtp-server "mail.gandi.net")

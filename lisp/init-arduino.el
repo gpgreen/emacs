@@ -2,7 +2,7 @@
 (use-package arduino-cli-mode
   ;; :hook arduino-mode
   ;; :mode "\\.ino\\'"
-  :config
+  :custom
   (arduino-cli-warnings 'all)
   (arduino-cli-verify t))
 

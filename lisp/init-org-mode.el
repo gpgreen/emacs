@@ -2,6 +2,8 @@
 
 (use-package org
   :demand t
+  :hook
+  (org-mode-hook visual-line-mode)
   :mode (("\\.org$" . org-mode))
   :init
   ;;(setq org-agenda-files (list "~/.org-roam/todos/"))
@@ -25,7 +27,6 @@
   (global-set-key "\C-cb" 'org-switchb)
   (global-set-key "\C-cc" 'org-capture)
   (global-set-key "\C-cw" 'org-time-stamp-inactive)
-  (add-hook 'org-mode-hook 'visual-line-mode)
 
   (setq org-agenda-span 'month)
   ;; fixes " version-to-list: Invalid version syntax: ‘’ (must start with a number) "
@@ -60,16 +61,16 @@
 
 (use-package org-bullets
   :requires org
-  :config
-  (add-hook 'org-mode-hook (lambda () (org-bullets-mode 1))))
+  :hook
+  (org-mode-hook org-bullets-mode))
 
 (use-package org-drill
   :requires org)
 
 (use-package org-sticky-header
   :requires org
-  :config
-  (add-hook 'org-mode-hook (lambda () (org-sticky-header-mode))))
+  :hook
+  (org-mode-hook org-sticky-header-mod))
 
 (use-package org-projectile
   :after org

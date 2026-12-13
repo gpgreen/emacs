@@ -62,7 +62,7 @@
 (require 'init-fontaine)
 (require 'init-font-switching)
 (require 'init-js)
-;(require 'init-kdl)
+(require 'init-kdl)
 (require 'init-magit)
 (require 'init-markdown)
 (require 'init-mastodon)
