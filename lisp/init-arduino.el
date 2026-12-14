@@ -1,7 +1,7 @@
 ;;; -*- lexical-binding: nil; -*-
 (use-package arduino-cli-mode
-  ;; :hook arduino-mode
-  ;; :mode "\\.ino\\'"
+  :defer t
+  :mode ("\\.ino\\'" . arduino-cli-mode)
   :custom
   (arduino-cli-warnings 'all)
   (arduino-cli-verify t))

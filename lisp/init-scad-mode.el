@@ -1,5 +1,6 @@
 ;;; -*- lexical-binding: nil; -*-
 (use-package scad-mode
+  :defer t
   :hook
   (scad-mode-hook . (lambda ()
                       (c-toggle-auto-hungry-state 1)

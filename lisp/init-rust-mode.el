@@ -8,11 +8,12 @@
   :config
   ; format buffers on save
   (setq rustic-format-on-save t)
+  :custom
   ;; compile always in "dev" distrobox, the script sources export-esp.sh, then calls cargo
   ;; with all command arguments
-  (setq rustic-compile-command "distrobox-enter dev -- esp-cargo.sh build")
+  (rustic-compile-command "distrobox-enter dev -- esp-cargo.sh build")
   ;; use eglot
-  (setq rustic-lsp-client 'eglot))
+  (rustic-lsp-client 'eglot))
 
 (defun gg-rustic-mode-auto-save-hook ()
   "Enable auto-saving in rustic-mode buffers."

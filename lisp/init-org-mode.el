@@ -1,9 +1,11 @@
-;; -*- lexical-binding: t; -*-
-
+;; Org-Mode major mode to do everything -*- lexical-binding: t; -*-
+;;
 (use-package org
   :demand t
   :hook
   (org-mode-hook visual-line-mode)
+  (org-mode-hook org-bullets-mode)
+  (org-mode-hook org-sticky-header)
   :mode (("\\.org$" . org-mode))
   :init
   ;;(setq org-agenda-files (list "~/.org-roam/todos/"))
@@ -21,17 +23,18 @@
      (sql . t)
      (css . t)
      (js . t)))
+  :custom
+  (org-startup-truncated nil)
+  (org-log-done t)
   :config
   ;; (global-set-key "\C-cl" 'org-store-link)
   (global-set-key "\C-ca" 'org-agenda)
   (global-set-key "\C-cb" 'org-switchb)
   (global-set-key "\C-cc" 'org-capture)
   (global-set-key "\C-cw" 'org-time-stamp-inactive)
-
   (setq org-agenda-span 'month)
   ;; fixes " version-to-list: Invalid version syntax: ‘’ (must start with a number) "
   ;;(setq org-version "9.4.4")
-  (setq org-log-done t)
   (setq org-use-speed-commands t)
   (setq org-return-follows-link t)
   ;; (setq org-enforce-todo-dependencies t)
@@ -60,17 +63,15 @@
          (org-protocol org-bbdb org-bibtex org-docview org-gnus org-habit org-info org-irc org-mhe org-rmail org-w3m))))
 
 (use-package org-bullets
-  :requires org
-  :hook
-  (org-mode-hook org-bullets-mode))
-
-(use-package org-drill
   :requires org)
 
-(use-package org-sticky-header
+(use-package org-drill
   :requires org
-  :hook
-  (org-mode-hook org-sticky-header-mod))
+  :after org
+  :defer t)
+
+(use-package org-sticky-header
+  :requires org)
 
 (use-package org-projectile
   :after org
